@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Hello janudii (panchat)🌹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+                url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7') center/cover;
+            z-index: -2;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: none;
+            padding: 60px 20px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #F5F5F5;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            to { text-shadow: 0 0 30px rgba(255,215,0,0.8); }
+        }
+
+        .subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: #F0F0F0;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            background: linear-gradient(45deg, #8A2BE2, #DDA0DD);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(138,43,226,0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(138,43,226,0.6);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(138,43,226,0.5);
+            border-color: #8A2BE2;
+        }
+
+        #musicPlayer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        #musicToggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hearts-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @media (max-width: 768px) {
+            body { font-size: 14px; }
+            .section { 
+                padding: 20px 15px; 
+                min-height: 100vh;
+            }
+            h1 { font-size: clamp(2rem, 10vw, 4rem) !important; }
+            .subtitle { font-size: clamp(1.2rem, 6vw, 2rem) !important; }
+            p { font-size: clamp(0.9rem, 4vw, 1.1rem) !important; }
+            .gallery { 
+                grid-template-columns: 1fr; 
+                gap: 15px;
+                max-width: 100%;
+                padding: 15px;
+            }
+            .gallery img { 
+                height: 200px !important;
+                border-radius: 15px;
+            }
+            .btn { 
+                padding: 12px 30px !important;
+                font-size: clamp(0.9rem, 4vw, 1.1rem) !important;
+                min-height: 50px;
+            }
+            #musicPlayer {
+                bottom: 10px;
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8A2BE2, #DDA0DD);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeOut 2s ease-out 1s forwards;
+        }
+
+        .loading i {
+            font-size: 4rem;
+            color: white;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Sakhi Animation Styles */
+        .sakhi-animation {
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: #FFD700;
+            text-shadow: 0 0 30px #FFD700;
+            margin-top: 20px;
+            padding: 20px 20px;
+            text-align: center;
+        }
+
+        .sakhi-animation.show {
+            opacity: 1;
+            transform: translateY(0);
+            animation: sakhiPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes sakhiPulse {
+            0% { text-shadow: 0 0 30px #FFD700; transform: scale(1); }
+            100% { text-shadow: 0 0 50px #FF69B4, 0 0 60px #FFD700; transform: scale(1.02); }
+        }
+
+        @media (max-width: 768px) {
+            .sakhi-animation {
+                transform: translateY(30px);
+                font-size: clamp(1.8rem, 10vw, 3.5rem);
+                padding: 15px 10px;
+                margin-top: 15px;
+            }
+        }
+
+        .sakhiPulse {
+            animation: sakhiPulse 2s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading">
+        <i class="fas fa-heart"></i>
+    </div>
+
+    <div id="musicPlayer">
+        <button id="musicToggle" onclick="toggleMusic()">
+            <i class="fas fa-music" id="musicIcon"></i>
+        </button>
+        <span>Our Song <i class="fas fa-heart"></i></span>
+    </div>
+
+    <audio id="music" loop preload="auto">
+        <source src="mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="heartsCanvas" class="hearts-rain"></canvas>
+
+    <!-- Section 1 -->
+    <div class="section active" id="page1">
+        <h1> Heyyy bacha jii welcomee </h1>
+        <p class="subtitle"> Challiye apko kuch dikhate hai!
+             💕</p>
+        <button class="btn" onclick="startSite()">
+            <i class="fas fa-play"></i> Start Journey
+        </button>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section" id="page2">
+        <h1> My Happiness 💕</h1>
+        <div class="gallery">
+            <img src="jpg1.jpeg" alt="Moment 1" loading="lazy">
+            <img src="jpg2.jpeg" alt="Moment 2" loading="lazy">
+            <img src="jpg3.jpeg" alt="Moment 2" loading="lazy">
+            <img src="jpg4.jpeg" alt="Moment 2" loading="lazy">
+        </div>
+        <button class="btn" onclick="nextPage(3)">
+            Next ➡️
+        </button>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section" id="page3">
+        <h1>Our Chats 💙</h1>
+        <div class="gallery">
+            <img src="our chats.jpeg" alt="Our chats" loading="lazy" style="width: 100%; max-width: 350px; height: auto;">
+        </div>
+        <button class="btn" onclick="nextPage(4)">
+            Next ➡️
+        </button>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section" id="page4">
+        <h1>Balaaaa 💌</h1>
+        <p> Ata je kahi sangtoy neet aik He website me ya sathi banvli ki nehmi asch tula jpel nehmii ani me kharach sangto khup greatfull ahe tu life madhe ahesh majhya tujhaa haa raag pan ekdam prem wat jannu bai cha raag means love language anii he love language tujhi majhya war asich rahude bala mala kadhich nahi gam vaych tulaa nehmi asch japel kayam konalla faral padat nasel mala tujya aslya nasnyan ne khup farak padto tu jevha first time chat kelela tar watla nahi ki he muli la me evdha jiv lavel and he mulgi majhya sobat life time ek sundar part mhnun asel majhya sobat Thankuu so muchh ree sonyaa , ani ha kadhi kadhi tula gap khup dila but nehmi miss kelay tulaa kadhi sodnar tar nahi nehmi sobat ahe tujjya kalji nako karuu shree hai to januu rahegi hee , Ani tula sudha mahite ki tujjya dolyat mala pani bagayla nay avdat ek themb sudha tari sudha radat rahtesh me ahe na alone feel hotay me ahe kahi problem ahe shree ahe kahi share karych me ahe nehmi ahe me sobat sarvkahi share karat jaa tujha aikayla ch tar ahe naa ethe alone feel karych nahi ani jevha watel tevha call karycha kevha pan anytime , ani dusrya mule swatala trass karun gaych nahi kadhich ,  
+            
+            Ani mala ajeebat drink and cigrete kahi aso he kelel avdat nahi anii he nehmi lakshat thev ya pasun tu door rahshil i know nahi karat tu trust ahe but promise havay mala ki ya sarva pasun door rahishill .... baki bolnya sathi khup kahi ahe tujjya sathi paragraph sod ek book pan kamich padel majha prem lihayla pan khup wel lagel but yevdh laksh thev ha tujhha mitra shrikant lase nehmi tujya sobat ahee ani khup prem kartooy asch rahil kayam no replacement jiv ahe nehmi rahshill Bala.... luuuuuu moreee kalji gheeee ....💕<br>
+         💖<br><br>
+        I miss youu re babluuuu 🥺<br>
+        Ani ata radyach nahiyeeee samjlaa ka janviiii jiii kalji ghee 💕 ani khup paragrph madhe chuka asetil tar jashi nhemi mjhya chuka lapvtesh tash nehmi sobat raha sonyaaa really... ata jast emotional nakoo thambto ethee.... MIss you alot my babluuuuu</p>
+        <button class="btn" onclick="nextPage(5)">
+            Final ➡️
+        </button>
+    </div>
+
+    <!-- Final Slide -->
+    <div class="section" id="page5">
+        <h1>jydaaa Emotional mat hona meri emotional girl 💞</h1>
+        <p class="subtitle"> </p>
+        <p></p>
+        <button class="btn" onclick="simpleFinale()" style="font-size: 1.4rem; padding: 25px 60px;">
+            <i class="fas fa-heart"></i> Touch Here januu 💖
+        </button>
+        <div id="sakhiMsg" class="sakhi-animation">smile plzzz PANCHATTT💖🌸</div>
+    </div>
+
+    <script>
+        const music = document.getElementById('music');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        const canvas = document.getElementById('heartsCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const hearts = [];
+        for (let i = 0; i < 30; i++) {
+            hearts.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 15 + 10,
+                speed: Math.random() * 1.5 + 0.5,
+                opacity: Math.random() * 0.5 + 0.3
+            });
+        }
+
+        function animateHearts() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach(heart => {
+                ctx.save();
+                ctx.globalAlpha = heart.opacity;
+                ctx.font = `${heart.size}px Arial`;
+                ctx.fillText('♥', heart.x, heart.y);
+                heart.y += heart.speed;
+                if (heart.y > canvas.height) heart.y = -heart.size;
+                ctx.restore();
+            });
+            requestAnimationFrame(animateHearts);
+        }
+        animateHearts();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        function nextPage(page) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(`page${page}`).classList.add('active');
+        }
+
+        function startSite() {
+            music.play().catch(() => {});
+            nextPage(2);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.className = 'fas fa-music';
+            } else {
+                music.play();
+                musicIcon.className = 'fas fa-pause';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        music.addEventListener('play', () => {
+            isPlaying = true;
+            musicIcon.className = 'fas fa-pause';
+        });
+
+        music.addEventListener('pause', () => {
+            isPlaying = false;
+            musicIcon.className = 'fas fa-music';
+        });
+
+        function simpleFinale() {
+            // Enhanced hearts burst from button area
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 40 + 30 + '%'; // around button center
+                    heart.style.top = '60%';
+                    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    heart.style.color = `hsl(${Math.random() * 60 + 300}, 100%, 60%)`; // pink/purple hearts
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '1000';
+                    heart.style.opacity = '0.9';
+                    document.body.appendChild(heart);
+                    heart.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(-120vh) rotate(${Math.random() * 720 - 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 2000 + Math.random() * 2000,
+                        easing: 'ease-out'
+                    }).onfinish = () => heart.remove();
+                }, i * 40);
+            }
+
+            // Trigger sakhi animation below button
+            document.getElementById('sakhiMsg').classList.add('show');
+        }
+    </script>
+</body>
+</html>
